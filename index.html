@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual Básico de Word - Parte 2</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .manual-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background-color: white;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2b579a 0%, #1e3d6f 100%);
+            color: white;
+            padding: 35px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+        
+        .header p {
+            font-size: 20px;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .word-icon {
+            position: absolute;
+            top: 25px;
+            right: 40px;
+            width: 70px;
+            height: 70px;
+            background-color: #d83b01;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 28px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 1px dashed #e0e0e0;
+        }
+        
+        .section:last-child {
+            border-bottom: none;
+        }
+        
+        h2 {
+            color: #2b579a;
+            margin-bottom: 25px;
+            font-size: 28px;
+            border-left: 6px solid #2b579a;
+            padding-left: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        h2 i {
+            margin-right: 12px;
+            font-size: 26px;
+        }
+        
+        h3 {
+            color: #444;
+            margin: 25px 0 15px;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            padding-left: 10px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 8px;
+        }
+        
+        h3 i {
+            margin-right: 10px;
+            color: #2b579a;
+        }
+        
+        h4 {
+            color: #555;
+            margin: 20px 0 12px;
+            font-size: 18px;
+            padding-left: 15px;
+        }
+        
+        p {
+            margin-bottom: 18px;
+            font-size: 17px;
+            text-align: justify;
+        }
+        
+        .step {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 18px;
+            margin: 18px 0;
+            border-left: 4px solid #2b579a;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .step-number {
+            display: inline-block;
+            background-color: #2b579a;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 32px;
+            margin-right: 15px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .step-content {
+            flex-grow: 1;
+        }
+        
+        .tip {
+            background-color: #e8f4fd;
+            border-left: 4px solid #2b579a;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .warning {
+            background-color: #fff8e1;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .interface-img {
+            width: 100%;
+            max-width: 900px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .toolbar {
+            background-color: #f1f1f1;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .tool {
+            background-color: white;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            padding: 10px 15px;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            cursor: default;
+            transition: all 0.2s;
+            min-width: 120px;
+            justify-content: center;
+        }
+        
+        .tool:hover {
+            background-color: #e3f2fd;
+            border-color: #2b579a;
+            transform: translateY(-2px);
+        }
+        
+        .tool i {
+            margin-right: 8px;
+            color: #2b579a;
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+            padding: 30px;
+            text-align: center;
+            font-size: 16px;
+            color: #666;
+        }
+        
+        .next-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #2b579a 0%, #1e3d6f 100%);
+            color: white;
+            padding: 14px 30px;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 17px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .next-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 25px;
+        }
+        
+        li {
+            margin-bottom: 12px;
+            font-size: 17px;
+        }
+        
+        .shortcut {
+            display: inline-block;
+            background-color: #f1f1f1;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 4px 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 15px;
+            margin: 0 5px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .exercise {
+            background-color: #e8f5e9;
+            border-left: 5px solid #4caf50;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .two-columns {
+            display: flex;
+            gap: 30px;
+            margin: 20px 0;
+        }
+        
+        .column {
+            flex: 1;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .feature-card {
+            background-color: #f9f9f9;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-color: #2b579a;
+        }
+        
+        .feature-card h4 {
+            color: #2b579a;
+            margin-top: 0;
+            border-bottom: none;
+            padding-left: 0;
+        }
+        
+        .table-example {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .table-example th {
+            background-color: #2b579a;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        .table-example td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .table-example tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .table-example tr:hover {
+            background-color: #e3f2fd;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 28px;
+            }
+            
+            .content {
+                padding: 25px;
+            }
+            
+            .word-icon {
+                position: relative;
+                top: 0;
+                right: 0;
+                margin: 0 auto 20px;
+            }
+            
+            .two-columns {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="manual-container">
+        <div class="header">
+            <div class="word-icon">W</div>
+            <h1>Manual Básico de Microsoft Word</h1>
+            <p>Parte 2: Trabajo Avanzado con Texto, Imágenes, Tablas y Más</p>
+        </div>
+        
+        <div class="content">
+            <div class="section">
+                <h2><i class="fas fa-images"></i> Trabajar con Imágenes e Ilustraciones</h2>
+                <p>Word permite enriquecer tus documentos insertando imágenes, formas, gráficos y otros elementos visuales que mejoran la presentación y comprensión del contenido.</p>
+                
+                <h3><i class="fas fa-image"></i> Insertar Imágenes</h3>
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        Haz clic en la pestaña <strong>"Insertar"</strong> y selecciona <strong>"Imágenes"</strong>.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        Elige <strong>"Imágenes desde este dispositivo"</strong> para buscar en tu computadora, o selecciona otras opciones como imágenes en línea.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        Navega hasta la imagen que deseas insertar y haz clic en <strong>"Insertar"</strong>.
+                    </div>
+                </div>
+                
+                <h3><i class="fas fa-crop-alt"></i> Formato de Imágenes</h3>
+                <p>Al seleccionar una imagen, aparece la pestaña "Formato de imagen" con herramientas para:</p>
+                
+                <div class="toolbar">
+                    <div class="tool"><i class="fas fa-crop"></i> Recortar</div>
+                    <div class="tool"><i class="fas fa-expand-alt"></i> Tamaño</div>
+                    <div class="tool"><i class="fas fa-border-style"></i> Bordes</div>
+                    <div class="tool"><i class="fas fa-adjust"></i> Correcciones</div>
+                    <div class="tool"><i class="fas fa-palette"></i> Color</div>
+                    <div class="tool"><i class="fas fa-magic"></i> Efectos Artísticos</div>
+                </div>
+                
+                <h4>Ajustar texto alrededor de imágenes</h4>
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        Selecciona la imagen y haz clic en <strong>"Ajustar texto"</strong> en la pestaña Formato.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        Elige una opción como:
+                        <ul>
+                            <li><strong>En línea con el texto:</strong> La imagen se comporta como un carácter de texto</li>
+                            <li><strong>Cuadrado:</strong> El texto envuelve la imagen formando un cuadrado</li>
+                            <li><strong>Estrecho:</strong> El texto sigue el contorno de la imagen</li>
+                            <li><strong>Detrás del texto:</strong> La imagen funciona como fondo</li>
+                            <li><strong>Delante del texto:</strong> La imagen cubre el texto</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="tip">
+                    <p><strong>Consejo profesional:</strong> Para documentos formales, usa el ajuste "Cuadrado" o "Estrecho" y mantén un margen de al menos 0.5 cm entre la imagen y el texto para una apariencia limpia y profesional.</p>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-table"></i> Crear y Formatear Tablas</h2>
+                <p>Las tablas son esenciales para organizar información de manera clara y estructurada. Word ofrece herramientas completas para crear y formatear tablas.</p>
+                
+                <h3><i class="fas fa-plus-square"></i> Insertar una Tabla</h3>
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        Ve a la pestaña <strong>"Insertar"</strong> y haz clic en <strong>"Tabla"</strong>.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        Selecciona el número de filas y columnas deslizando el cursor sobre la cuadrícula, o usa <strong>"Insertar tabla"</strong> para especificar dimensiones exactas.
+                    </div>
+                </div>
+                
+                <h3><i class="fas fa-edit"></i> Formatear Tablas</h3>
+                <p>Al seleccionar una tabla, aparecen las pestañas "Diseño" y "Presentación" con herramientas especializadas:</p>
+                
+                <div class="toolbar">
+                    <div class="tool"><i class="fas fa-border-all"></i> Estilos de Tabla</div>
+                    <div class="tool"><i class="fas fa-paint-brush"></i> Sombrear</div>
+                    <div class="tool"><i class="fas fa-border-style"></i> Bordes</div>
+                    <div class="tool"><i class="fas fa-arrows-alt-h"></i> Ajustar Ancho</div>
+                    <div class="tool"><i class="fas fa-arrows-alt-v"></i> Ajustar Alto</div>
+                    <div class="tool"><i class="fas fa-align-center"></i> Alineación Celda</div>
+                </div>
+                
+                <h4>Ejemplo de tabla formateada:</h4>
+                <table class="table-example">
+                    <tr>
+                        <th>Producto</th>
+                        <th>Precio</th>
+                        <th>Cantidad</th>
+                        <th>Total</th>
+                    </tr>
+                    <tr>
+                        <td>Lápices</td>
+                        <td>$1.50</td>
+                        <td>10</td>
+                        <td>$15.00</td>
+                    </tr>
+                    <tr>
+                        <td>Cuadernos</td>
+                        <td>$3.00</td>
+                        <td>5</td>
+                        <td>$15.00</td>
+                    </tr>
+                    <tr>
+                        <td>Bolígrafos</td>
+                        <td>$2.00</td>
+                        <td>8</td>
+                        <td>$16.00</td>
+                    </tr>
+                    <tr>
+                        <td colspan="3"><strong>Total General</strong></td>
+                        <td><strong>$46.00</strong></td>
+                    </tr>
+                </table>
+                
+                <h3><i class="fas fa-calculator"></i> Funciones Avanzadas de Tablas</h3>
+                <ul>
+                    <li><strong>Combinar celdas:</strong> Une varias celdas en una sola (ideal para títulos)</li>
+                    <li><strong>Dividir celdas:</strong> Divide una celda en múltiples celdas</li>
+                    <li><strong>Ordenar datos:</strong> Organiza la información alfabética o numéricamente</li>
+                    <li><strong>Fórmulas:</strong> Realiza cálculos automáticos dentro de la tabla</li>
+                </ul>
+                
+                <div class="warning">
+                    <p><strong>Importante:</strong> Para combinar celdas, selecciona las celdas que quieres unir, haz clic derecho y elige "Combinar celdas", o usa la opción en la pestaña "Presentación".</p>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-heading"></i> Encabezados, Pies de Página y Números de Página</h2>
+                <p>Los encabezados y pies de página permiten añadir información consistente en todas las páginas de tu documento, como títulos, números de página o logotipos.</p>
+                
+                <h3><i class="fas fa-heading"></i> Insertar Encabezados y Pies de Página</h3>
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        Ve a la pestaña <strong>"Insertar"</strong> y haz clic en <strong>"Encabezado"</strong> o <strong>"Pie de página"</strong>.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        Elige un diseño de la galería o selecciona <strong>"Encabezado en blanco"</strong> / <strong>"Pie de página en blanco"</strong>.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        Escribe el contenido que deseas que aparezca en todas las páginas.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        Haz clic en <strong>"Cerrar encabezado y pie de página"</strong> o simplemente haz doble clic fuera del área.
+                    </div>
+                </div>
+                
+                <h3><i class="fas fa-sort-numeric-down"></i> Números de Página</h3>
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        Ve a <strong>"Insertar"</strong> > <strong>"Número de página"</strong>.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        Elige la posición (parte superior, inferior, márgenes) y el estilo.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        Para formato especial, como "Página X de Y", selecciona el estilo correspondiente.
+                    </div>
+                </div>
+                
+                <h3><i class="fas fa-file-alt"></i> Primera Página Diferente</h3>
+                <p>Para documentos formales, es común que la primera página tenga un encabezado o pie de página diferente (o ninguno):</p>
+                
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        Haz doble clic en el encabezado o pie de página para editarlo.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        En la pestaña "Diseño" que aparece, marca la casilla <strong>"Primera página diferente"</strong>.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        Configura el encabezado y pie de página específicos para la primera página.
+                    </div>
+                </div>
+                
+                <div class="tip">
+                    <p><strong>Consejo de diseño:</strong> Usa encabezados para incluir el título del documento y pies de página para números de página, fecha o información de contacto. Mantén un diseño consistente en todo el documento.</p>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-list-ol"></i> Listas y Esquemas Multinivel</h2>
+                <p>Las listas multinivel son esenciales para crear esquemas, índices y documentos bien estructurados con varios niveles de jerarquía.</p>
+                
+                <h3><i class="fas fa-sitemap"></i> Crear Listas Multinivel</h3>
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        Escribe tu lista y selecciona todos los elementos.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        En la pestaña "Inicio", haz clic en la flecha junto a <strong>"Lista multinivel"</strong>.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        Selecciona un estilo de la galería.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        Para cambiar el nivel de un elemento, coloca el cursor en ese elemento y haz clic en <strong>"Aumentar sangría"</strong> o <strong>"Disminuir sangría"</strong>.
+                    </div>
+                </div>
+                
+                <h4>Ejemplo de lista multinivel:</h4>
+                <div class="exercise">
+                    <ol style="list-style-type: decimal;">
+                        <li>Introducción
+                            <ol style="list-style-type: lower-alpha;">
+                                <li>Propósito del documento</li>
+                                <li>Alcance del proyecto</li>
+                            </ol>
+                        </li>
+                        <li>Desarrollo
+                            <ol style="list-style-type: lower-alpha;">
+                                <li>Metodología
+                                    <ol style="list-style-type: lower-roman;">
+                                        <li>Fase de investigación</li>
+                                        <li>Fase de implementación</li>
+                                    </ol>
+                                </li>
+                                <li>Resultados obtenidos</li>
+                            </ol>
+                        </li>
+                        <li>Conclusiones</li>
+                    </ol>
+                </div>
+                
+                <h3><i class="fas fa-project-diagram"></i> Estilos de Lista Personalizados</h3>
+                <p>Puedes crear tus propios estilos de lista multinivel:</p>
+                
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        Haz clic en la flecha de <strong>"Lista multinivel"</strong> y selecciona <strong>"Definir nueva lista multinivel"</strong>.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        Configura el formato para cada nivel (número, letra, viñeta, etc.).
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        Establece la sangría y la posición para cada nivel.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        Asigna un nombre a tu estilo y haz clic en <strong>"Aceptar"</strong>.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-search"></i> Buscar, Reemplazar y Revisar</h2>
+                <p>Word incluye herramientas poderosas para encontrar y reemplazar texto, así como funciones de revisión para mejorar la calidad de tus documentos.</p>
+                
+                <h3><i class="fas fa-search"></i> Buscar y Reemplazar</h3>
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        Presiona <span class="shortcut">Ctrl + B</span> o ve a <strong>"Inicio"</strong> > <strong>"Buscar"</strong>.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        Escribe el texto que deseas buscar en el panel de navegación.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        Para reemplazar, haz clic en <strong>"Reemplazar"</strong> o presiona <span class="shortcut">Ctrl + R</span>.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        Escribe el texto a buscar y el texto de reemplazo, luego usa <strong>"Reemplazar"</strong> o <strong>"Reemplazar todos"</strong>.
+                    </div>
+                </div>
+                
+                <h3><i class="fas fa-spell-check"></i> Revisión Ortográfica y Gramatical</h3>
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        Ve a la pestaña <strong>"Revisar"</strong> y haz clic en <strong>"Ortografía y gramática"</strong> o presiona <span class="shortcut">F7</span>.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        Revisa cada sugerencia y decide:
+                        <ul>
+                            <li><strong>Omitir una vez:</strong> Ignora esta instancia</li>
+                            <li><strong>Omitir todas:</strong> Ignora todas las instancias</li>
+                            <li><strong>Agregar al diccionario:</strong> Añade la palabra para que no se marque como error</li>
+                            <li><strong>Cambiar:</strong> Aplica la corrección sugerida</li>
+                            <li><strong>Cambiar todas:</strong> Aplica la corrección a todas las instancias</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <h3><i class="fas fa-comment-dots"></i> Comentarios y Control de Cambios</h3>
+                <p>Ideal para trabajos colaborativos:</p>
+                
+                <div class="toolbar">
+                    <div class="tool"><i class="fas fa-comment"></i> Nuevo Comentario</div>
+                    <div class="tool"><i class="fas fa-edit"></i> Control de Cambios</div>
+                    <div class="tool"><i class="fas fa-check"></i> Aceptar Cambios</div>
+                    <div class="tool"><i class="fas fa-times"></i> Rechazar Cambios</div>
+                    <div class="tool"><i class="fas fa-eye"></i> Modos de Vista</div>
+                </div>
+                
+                <div class="tip">
+                    <p><strong>Consejo de productividad:</strong> Usa "Reemplazar todos" con cuidado, ya que puede cambiar texto que no deseabas modificar. Es más seguro usar "Reemplazar" para revisar cada cambio individualmente.</p>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-print"></i> Configurar e Imprimir Documentos</h2>
+                <p>Antes de imprimir, es importante configurar correctamente la página y revisar cómo se verá el documento impreso.</p>
+                
+                <h3><i class="fas fa-cog"></i> Configuración de Página</h3>
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        Ve a la pestaña <strong>"Diseño de página"</strong>.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        Configura los <strong>márgenes</strong> (normal, estrecho, ancho o personalizado).
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        Selecciona la <strong>orientación</strong> (vertical u horizontal).
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        Define el <strong>tamaño del papel</strong> (A4, carta, oficio, etc.).
+                    </div>
+                </div>
+                
+                <h3><i class="fas fa-file-pdf"></i> Vista Preliminar e Impresión</h3>
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        Haz clic en <strong>"Archivo"</strong> > <strong>"Imprimir"</strong> o presiona <span class="shortcut">Ctrl + P</span>.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        Revisa la vista previa en el panel derecho.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        Configura las opciones de impresión:
+                        <ul>
+                            <li><strong>Impresora:</strong> Selecciona la impresora correcta</li>
+                            <li><strong>Páginas:</strong> Especifica qué páginas imprimir</li>
+                            <li><strong>Copias:</strong> Define el número de copias</li>
+                            <li><strong>Apaisado/Retrato:</strong> Ajusta la orientación</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        Haz clic en <strong>"Imprimir"</strong>.
+                    </div>
+                </div>
+                
+                <h3><i class="fas fa-save"></i> Guardar como PDF</h3>
+                <p>Para compartir documentos que no deben modificarse:</p>
+                
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        Ve a <strong>"Archivo"</strong> > <strong>"Guardar como"</strong>.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        Selecciona la ubicación donde guardar el archivo.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        En "Tipo", elige <strong>"PDF (*.pdf)"</strong>.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        Haz clic en <strong>"Guardar"</strong>.
+                    </div>
+                </div>
+                
+                <div class="warning">
+                    <p><strong>Ahorro de recursos:</strong> Siempre usa la vista previa antes de imprimir para evitar errores y ahorrar papel y tinta. Considera si realmente necesitas una copia impresa o si una versión digital es suficiente.</p>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2><i class="fas fa-tasks"></i> Proyecto Práctico Integral</h2>
+                
+                <div class="exercise">
+                    <h3>Crea un informe profesional completo</h3>
+                    <p>Combina todas las habilidades aprendidas en ambas partes del manual para crear un documento profesional:</p>
+                    
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <strong>Configuración inicial:</strong> Crea un nuevo documento y configura márgenes de 2.5 cm en todos los lados, orientación vertical y tamaño de papel A4.
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <strong>Encabezado y pie de página:</strong> Inserta un encabezado con el título "Informe de Proyecto" alineado a la izquierda y un pie de página con números centrados en formato "Página X de Y". Configura primera página diferente.
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <strong>Portada:</strong> En la primera página, crea una portada con:
+                            <ul>
+                                <li>Título principal centrado en fuente Arial 24pt, negrita</li>
+                                <li>Subtítulo con el propósito del informe</li>
+                                <li>Tu nombre y fecha actual</li>
+                                <li>Una imagen relevante ajustada detrás del texto con transparencia</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <strong>Índice:</strong> En la segunda página, crea un índice automático usando listas multinivel con al menos tres niveles.
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <strong>Contenido con tabla:</strong> En la tercera página, inserta una tabla de 4 columnas y 5 filas con datos inventados. Aplica un estilo de tabla profesional, combina celdas para el título y calcula totales.
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">6</div>
+                        <div class="step-content">
+                            <strong>Revisión final:</strong> Usa la herramienta de ortografía y gramática para corregir errores. Revisa la vista preliminar y guarda el documento tanto en formato Word como PDF.
+                        </div>
+                    </div>
+                    
+                    <p><strong>¡Excelente trabajo!</strong> Has creado un documento profesional que demuestra el dominio de las funciones más importantes de Microsoft Word.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Manual Básico de Microsoft Word - Parte 2 | Trabajo Avanzado con Texto, Imágenes, Tablas y Más</p>
+            <p>Has completado el manual básico de Microsoft Word. ¡Continúa practicando para convertirte en un experto!</p>
+        </div>
+    </div>
+</body>
+</html>
